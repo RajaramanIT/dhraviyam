@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="திரவியம்" />
+<meta name="theme-color" content="#722F37" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#14100C" media="(prefers-color-scheme: dark)" />
+<title>திரவியம்</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjNzIyRjM3Ii8+PHRleHQgeD0iOTAiIHk9IjEwOCIgZm9udC1mYW1pbHk9Iidub3RvIHNhbnMgdGFtaWwnLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjU2IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjQzlBOTYxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7grqTgrr/grrXgr43grpzgr43grpw8L3RleHQ+PC9zdmc+" />
+
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-strong);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+:root {
+  --burgundy: #722F37;
+  --burgundy-deep: #501313;
+  --gold: #C9A961;
+  --gold-deep: #8B6F1F;
+  --cream: #F5EFE6;
+  --cream-deep: #E8DDC9;
+  --ink: #2C1F0F;
+}
+
+[data-theme="heritage"] {
+  --bg-app: #FAF7F1;
+  --bg-card: #ffffff;
+  --bg-secondary: #F0E9DA;
+  --bg-tertiary: #E8DDC9;
+  --text-strong: #2C1F0F;
+  --text-muted: #6E5F47;
+  --text-faint: #A89A82;
+  --border-soft: rgba(139,111,31,0.18);
+  --border-strong: rgba(139,111,31,0.32);
+  --raj-bg: #722F37;
+  --raj-text: #F5EFE6;
+  --raj-label: #E8DDC9;
+  --arunna-bg: #C9A961;
+  --arunna-text: #2C1F0F;
+  --arunna-label: #4A3614;
+  --family-bg: #F5EFE6;
+  --family-text: #722F37;
+  --family-label: #8B6F1F;
+  --family-border: #C9A961;
+  --stamp: #8B6F1F;
+  --lock-bg: #501313;
+  --lock-text: #F5EFE6;
+  --lock-accent: #C9A961;
+  --accent-primary: #722F37;
+  --accent-on-primary: #F5EFE6;
+  --success: #14753E;
+  --danger: #B22222;
+}
+[data-theme="light"] {
+  --bg-app: #FFFFFF;
+  --bg-card: #FAFAFA;
+  --bg-secondary: #F0F0F0;
+  --bg-tertiary: #E5E5E5;
+  --text-strong: #1A1A1A;
+  --text-muted: #555555;
+  --text-faint: #999999;
+  --border-soft: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.16);
+  --raj-bg: #722F37;
+  --raj-text: #F5EFE6;
+  --raj-label: #E8DDC9;
+  --arunna-bg: #C9A961;
+  --arunna-text: #2C1F0F;
+  --arunna-label: #4A3614;
+  --family-bg: #FFFFFF;
+  --family-text: #722F37;
+  --family-label: #8B6F1F;
+  --family-border: #C9A961;
+  --stamp: #8B6F1F;
+  --lock-bg: #FAFAFA;
+  --lock-text: #1A1A1A;
+  --lock-accent: #722F37;
+  --accent-primary: #722F37;
+  --accent-on-primary: #F5EFE6;
+  --success: #14753E;
+  --danger: #B22222;
+}
+[data-theme="dark"] {
+  --bg-app: #14100C;
+  --bg-card: #1F1810;
+  --bg-secondary: #2A1F14;
+  --bg-tertiary: #3A2A1A;
+  --text-strong: #F5EFE6;
+  --text-muted: #A89A82;
+  --text-faint: #6E5F47;
+  --border-soft: rgba(201,169,97,0.22);
+  --border-strong: rgba(201,169,97,0.4);
+  --raj-bg: #501313;
+  --raj-text: #F5EFE6;
+  --raj-label: #C9A961;
+  --arunna-bg: #8B6F1F;
+  --arunna-text: #FAEEDA;
+  --arunna-label: #FAEEDA;
+  --family-bg: #1F1410;
+  --family-text: #C9A961;
+  --family-label: #8B6F1F;
+  --family-border: #8B6F1F;
+  --stamp: #C9A961;
+  --lock-bg: #14100C;
+  --lock-text: #F5EFE6;
+  --lock-accent: #C9A961;
+  --accent-primary: #C9A961;
+  --accent-on-primary: #14100C;
+  --success: #4CAF50;
+  --danger: #FF6B6B;
+}
+[data-theme="classic"] {
+  --bg-app: #F5F5F5;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #EBEBEB;
+  --bg-tertiary: #DDDDDD;
+  --text-strong: #1A1A1A;
+  --text-muted: #555555;
+  --text-faint: #999999;
+  --border-soft: rgba(0,0,0,0.08);
+  --border-strong: rgba(0,0,0,0.16);
+  --raj-bg: #4A5568;
+  --raj-text: #F7FAFC;
+  --raj-label: #CBD5E0;
+  --arunna-bg: #718096;
+  --arunna-text: #F7FAFC;
+  --arunna-label: #E2E8F0;
+  --family-bg: #FFFFFF;
+  --family-text: #2D3748;
+  --family-label: #718096;
+  --family-border: #CBD5E0;
+  --stamp: #A0AEC0;
+  --lock-bg: #2D3748;
+  --lock-text: #F7FAFC;
+  --lock-accent: #CBD5E0;
+  --accent-primary: #4A5568;
+  --accent-on-primary: #F7FAFC;
+  --success: #14753E;
+  --danger: #B22222;
+}
+
+.app { max-width: 480px; margin: 0 auto; padding: 16px; }
+
+/* Header */
+.header { display: flex; justify-content: space-between; align-items: flex-start; padding: 4px 0 18px; }
+.title-row { display: flex; align-items: center; gap: 8px; }
+.title { font-size: 17px; font-weight: 600; color: var(--text-strong); line-height: 1.3; }
+.subtitle { font-size: 9.5px; color: var(--stamp); margin-top: 4px; letter-spacing: 1px; font-weight: 600; opacity: 0.85; }
+.icon-btn { background: var(--bg-card); border: 0.5px solid var(--border-soft); width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); flex-shrink: 0; }
+.icon-btn:active { transform: scale(0.96); background: var(--bg-secondary); }
+
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; transition: background 0.3s; }
+.sync-dot.synced { background: var(--success); }
+.sync-dot.connecting { background: #FF9800; animation: pulse 1.2s infinite; }
+.sync-dot.offline { background: var(--danger); }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* Tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.tile { padding: 18px 16px; border-radius: 18px; cursor: pointer; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between; user-select: none; position: relative; overflow: hidden; transition: transform 0.1s; }
+.tile:active { transform: scale(0.98); }
+.tile-raj { background: var(--raj-bg); color: var(--raj-text); }
+.tile-raj .tile-label { color: var(--raj-label); }
+.tile-arunna { background: var(--arunna-bg); color: var(--arunna-text); }
+.tile-arunna .tile-label { color: var(--arunna-label); }
+.tile.selected { outline: 2px solid var(--gold); outline-offset: 2px; }
+.tile-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.tile-label { font-size: 11px; letter-spacing: 1.4px; font-weight: 700; }
+.zodiac { font-size: 28px; font-weight: 400; line-height: 1; opacity: 0.55; font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Songti SC', 'STSong', serif; }
+.tile-value { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tile-foot { font-size: 10.5px; opacity: 0.7; letter-spacing: 0.4px; }
+
+/* Family card */
+.family { background: var(--family-bg); color: var(--family-text); border: 0.5px solid var(--family-border); border-radius: 18px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; }
+.family-label { font-size: 11px; letter-spacing: 1.4px; font-weight: 700; color: var(--family-label); }
+.family-value { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Detail */
+.detail { background: var(--bg-card); border: 0.5px solid var(--border-soft); border-radius: 16px; padding: 12px 14px 12px 12px; margin-top: 10px; }
+.detail-header { display: flex; justify-content: space-between; align-items: center; padding: 0 4px 8px; border-bottom: 0.5px solid var(--border-soft); margin-bottom: 6px; }
+.detail-title { font-size: 12px; font-weight: 600; color: var(--text-strong); letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+.detail-zodiac { font-size: 18px; opacity: 0.6; font-family: 'PingFang SC', 'Songti SC', serif; }
+.detail-close { background: transparent; border: none; cursor: pointer; padding: 6px; color: var(--text-muted); display: flex; font-size: 18px; line-height: 1; }
+
+/* Account row */
+.account { display: flex; align-items: center; padding: 12px 8px 12px 6px; border-radius: 10px; cursor: pointer; min-height: 44px; gap: 10px; }
+.account:active { background: var(--bg-secondary); }
+.stripe { width: 4px; align-self: stretch; border-radius: 2px; flex-shrink: 0; }
+.account-name { font-size: 15px; color: var(--text-strong); flex: 1; }
+.account-value { font-size: 15px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.account-zero .account-value { opacity: 0.5; }
+
+/* Edit form */
+.edit-name { font-size: 11px; color: var(--text-faint); margin-bottom: 4px; padding-left: 2px; letter-spacing: 0.5px; }
+.edit-row { display: flex; gap: 6px; align-items: center; padding: 6px 0; }
+.edit-input { flex: 1; min-width: 0; padding: 12px; font-size: 16px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-app); color: var(--text-strong); -webkit-appearance: none; outline: none; }
+.edit-input:focus { border-color: var(--accent-primary); }
+
+button {
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 0.5px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--text-strong);
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-appearance: none;
+}
+button:active { background: var(--bg-secondary); }
+button.primary { background: var(--accent-primary); color: var(--accent-on-primary); border-color: var(--accent-primary); font-weight: 600; }
+button.danger { background: var(--danger); color: white; border-color: var(--danger); font-weight: 600; }
+
+/* Settings */
+.back { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--text-muted); cursor: pointer; padding: 8px 8px 8px 4px; margin: 0 0 12px -4px; background: transparent; border: none; }
+.section { margin-bottom: 22px; }
+.section-label { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 8px; font-weight: 700; }
+.section-body { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+.theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-btn { padding: 14px 10px; border: 0.5px solid var(--border-strong); border-radius: 10px; background: var(--bg-card); cursor: pointer; font-size: 14px; text-align: center; color: var(--text-strong); }
+.theme-btn.active { border: 2px solid var(--gold); background: rgba(201,169,97,0.12); color: var(--burgundy); padding: 13px 9px; font-weight: 600; }
+.panel { background: var(--bg-card); border: 0.5px solid var(--border-soft); border-radius: 16px; padding: 16px 18px; }
+.pill { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 8px; background: rgba(201,169,97,0.18); color: var(--gold-deep); margin-left: 6px; font-weight: 600; }
+.pill-ok { background: rgba(20,117,62,0.14); color: var(--success); }
+
+.stamp { font-size: 16px; text-align: center; padding: 20px 0 8px; letter-spacing: 2px; color: var(--stamp); font-weight: 600; }
+
+/* Manage */
+.manage-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.manage-row { display: flex; align-items: center; gap: 10px; padding: 10px 6px; border-radius: 10px; }
+.manage-name { flex: 1; font-size: 14px; color: var(--text-strong); }
+.manage-del { background: transparent; border: none; cursor: pointer; color: var(--text-faint); padding: 8px; display: flex; font-size: 16px; }
+.manage-del:active { color: var(--danger); }
+.add-btn { width: 100%; padding: 12px; border: 1px dashed var(--border-strong); background: transparent; border-radius: 10px; cursor: pointer; font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+.add-btn:active { color: var(--burgundy); border-color: var(--burgundy); }
+.person-block { margin-bottom: 14px; }
+.person-block-label { font-size: 11px; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.person-block-zodiac { font-size: 14px; opacity: 0.6; font-family: 'PingFang SC', 'Songti SC', serif; }
+
+.form { background: var(--bg-secondary); padding: 14px; border-radius: 12px; margin-top: 6px; }
+.form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.form-label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; font-weight: 600; }
+.colour-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.colour-swatch { aspect-ratio: 1; border-radius: 8px; cursor: pointer; border: 2px solid transparent; }
+.colour-swatch.selected { border-color: var(--ink); box-shadow: 0 0 0 1.5px white inset; }
+.form-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.confirm { background: rgba(178,34,34,0.08); border: 0.5px solid rgba(178,34,34,0.3); padding: 12px 14px; border-radius: 10px; margin-top: 6px; }
+.confirm-text { font-size: 13px; color: var(--danger); margin-bottom: 10px; line-height: 1.4; font-weight: 500; }
+.confirm-actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+/* Lock screen */
+.lock { background: var(--lock-bg); color: var(--lock-text); min-height: 100vh; padding: 40px 24px 32px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; margin: -16px -16px; }
+.lock-top { text-align: center; padding-top: 16px; }
+.lock-mark { font-size: 42px; letter-spacing: 4px; color: var(--lock-accent); font-weight: 600; font-family: 'Noto Sans Tamil', 'Tamil Sangam MN', sans-serif; }
+.lock-title { font-size: 13px; opacity: 0.75; margin-top: 8px; letter-spacing: 1px; font-weight: 600; }
+.lock-prompt { font-size: 13px; opacity: 0.7; margin-top: 24px; letter-spacing: 0.5px; text-align: center; min-height: 18px; }
+.lock-error { color: #FF7B7B; opacity: 1; }
+.dots { display: flex; gap: 14px; justify-content: center; margin: 16px 0 32px; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--lock-accent); transition: background 0.15s; }
+.dot.filled { background: var(--lock-accent); }
+.dot.shake { animation: shake 0.4s; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; max-width: 280px; }
+.key { aspect-ratio: 1; max-width: 76px; max-height: 76px; margin: 0 auto; width: 100%; border-radius: 50%; border: 0.5px solid rgba(201,169,97,0.3); background: rgba(245,239,230,0.05); color: var(--lock-text); font-size: 26px; font-weight: 400; cursor: pointer; user-select: none; transition: background 0.1s; display: flex; align-items: center; justify-content: center; -webkit-appearance: none; }
+.key:active { background: rgba(201,169,97,0.25); }
+.key-action { font-size: 13px; letter-spacing: 0.5px; border: none; background: transparent; }
+.lock-foot { font-size: 10px; opacity: 0.4; letter-spacing: 1px; padding-top: 16px; }
+.setup-step { font-size: 11px; opacity: 0.55; margin-bottom: 6px; letter-spacing: 1px; font-weight: 600; }
+
+/* Loading */
+.loading { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 20px; color: var(--text-muted); min-height: 60vh; }
+.spinner { width: 32px; height: 32px; border: 3px solid rgba(139,111,31,0.2); border-top-color: var(--burgundy); border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 14px; letter-spacing: 0.5px; }
+.loading-hint { font-size: 11px; opacity: 0.6; margin-top: 6px; }
+
+/* Toast */
+.toast { background: var(--burgundy); color: #F5EFE6; padding: 12px 14px; border-radius: 10px; font-size: 13px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+</style>
+</head>
+<body>
+<div id="app-root" class="app">
+  <div id="content"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCglFUenTFGjWhX327CybV21SXy09yKpp4",
+  authDomain: "rajaraman-family-float.firebaseapp.com",
+  databaseURL: "https://rajaraman-family-float-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "rajaraman-family-float",
+  storageBucket: "rajaraman-family-float.firebasestorage.app",
+  messagingSenderId: "385873623824",
+  appId: "1:385873623824:web:449d557a0651a94da50395"
+};
+
+const ZODIAC = { raj: '龍', arunna: '虎' };
+const COLOUR_PALETTE = ['#FFCC00','#E60000','#0033A0','#003DA5','#005EB8','#1F4E8C','#FF6900','#00A651','#722F37','#C9A961','#6B4423','#4A148C','#00838F','#558B2F','#B71C1C','#37474F'];
+const IDLE_MS = 5 * 60 * 1000;
+
+const DEFAULT_ACCOUNTS = {
+  raj: [
+    { id: 'uob', name: 'UOB', value: 0, colour: '#005EB8', order: 0 },
+    { id: 'pb', name: 'Public Bank', value: 0, colour: '#E60000', order: 1 },
+    { id: 'maybank', name: 'Maybank', value: 0, colour: '#FFCC00', order: 2 },
+    { id: 'ambank', name: 'AmBank', value: 0, colour: '#B71C1C', order: 3 },
+    { id: 'tng', name: 'TNG eWallet', value: 0, colour: '#0066B3', order: 4 },
+    { id: 'grab', name: 'GrabPay', value: 0, colour: '#00A651', order: 5 },
+    { id: 'boost', name: 'Boost', value: 0, colour: '#FF6900', order: 6 },
+    { id: 'shopee', name: 'ShopeePay', value: 0, colour: '#EE4D2D', order: 7 },
+    { id: 'duitnow', name: 'DuitNow', value: 0, colour: '#E91E63', order: 8 },
+    { id: 'cash', name: 'Cash on Hand', value: 0, colour: '#6B4423', order: 9 },
+    { id: 'others', name: 'Others', value: 0, colour: '#37474F', order: 10 }
+  ],
+  arunna: [
+    { id: 'maybank-kkm', name: 'Maybank (KKM)', value: 0, colour: '#FFCC00', order: 0 },
+    { id: 'pb', name: 'Public Bank', value: 0, colour: '#E60000', order: 1 },
+    { id: 'cimb', name: 'CIMB', value: 0, colour: '#9E1B32', order: 2 },
+    { id: 'tng', name: 'TNG eWallet', value: 0, colour: '#0066B3', order: 3 },
+    { id: 'grab', name: 'GrabPay', value: 0, colour: '#00A651', order: 4 },
+    { id: 'boost', name: 'Boost', value: 0, colour: '#FF6900', order: 5 },
+    { id: 'shopee', name: 'ShopeePay', value: 0, colour: '#EE4D2D', order: 6 },
+    { id: 'duitnow', name: 'DuitNow', value: 0, colour: '#E91E63', order: 7 },
+    { id: 'cash', name: 'Cash on Hand', value: 0, colour: '#6B4423', order: 8 },
+    { id: 'others', name: 'Others', value: 0, colour: '#37474F', order: 9 }
+  ]
+};
+
+let app, db, accountsRef;
+
+function getStoredPin() {
+  try { return localStorage.getItem('dhraviyam_pin_hash'); } catch (e) { return null; }
+}
+function setStoredPin(hash) {
+  try { localStorage.setItem('dhraviyam_pin_hash', hash); } catch (e) {}
+}
+function getStoredTheme() {
+  try { return localStorage.getItem('dhraviyam_theme') || 'heritage'; } catch (e) { return 'heritage'; }
+}
+function setStoredTheme(t) {
+  try { localStorage.setItem('dhraviyam_theme', t); } catch (e) {}
+}
+
+const state = {
+  syncStatus: 'connecting',
+  syncMessage: 'Connecting…',
+  initialLoad: true,
+  locked: false,
+  setupMode: 'none',
+  pinFirst: '',
+  pinInput: '',
+  pinError: '',
+  pinShake: false,
+  view: 'main',
+  selected: null,
+  editing: null,
+  editValue: '',
+  theme: getStoredTheme(),
+  addingTo: null,
+  newAccount: { name: '', colour: '#37474F' },
+  confirmDelete: null,
+  accounts: { raj: [], arunna: [] },
+  lastActivity: Date.now(),
+  idleTimerId: null
+};
+
+let storedPinHash = getStoredPin();
+if (storedPinHash) state.locked = true;
+
+const fmt = (n) => 'RM ' + Math.round(n).toLocaleString('en-MY');
+const sum = (list) => list.reduce((a, b) => a + (b.value || 0), 0);
+const escape = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hashPin(pin) { let h = 5381; for (let i = 0; i < pin.length; i++) h = ((h << 5) + h) + pin.charCodeAt(i); return String(h); }
+
+document.documentElement.setAttribute('data-theme', state.theme);
+
+try {
+  app = initializeApp(firebaseConfig);
+  db = getDatabase(app);
+  accountsRef = ref(db, 'family/accounts');
+
+  onValue(accountsRef, (snapshot) => {
+    const data = snapshot.val();
+    if (data === null && state.initialLoad) {
+      state.syncMessage = 'Setting up first run…';
+      render();
+      set(accountsRef, DEFAULT_ACCOUNTS).then(() => {
+        state.syncStatus = 'synced';
+        state.syncMessage = 'Synced';
+      }).catch((e) => {
+        state.syncStatus = 'offline';
+        state.syncMessage = 'Setup failed: ' + e.message;
+        state.accounts = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
+        state.initialLoad = false;
+        render();
+      });
+    } else if (data) {
+      state.accounts.raj = Array.isArray(data.raj) ? data.raj : Object.values(data.raj || {});
+      state.accounts.arunna = Array.isArray(data.arunna) ? data.arunna : Object.values(data.arunna || {});
+      state.accounts.raj.sort((a,b) => (a.order||0) - (b.order||0));
+      state.accounts.arunna.sort((a,b) => (a.order||0) - (b.order||0));
+      state.syncStatus = 'synced';
+      state.syncMessage = 'Synced';
+      state.initialLoad = false;
+      render();
+    }
+  }, (error) => {
+    state.syncStatus = 'offline';
+    state.syncMessage = 'Offline';
+    state.initialLoad = false;
+    if (state.accounts.raj.length === 0) state.accounts = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
+    render();
+  });
+
+  setTimeout(() => {
+    if (state.initialLoad) {
+      state.syncStatus = 'offline';
+      state.syncMessage = 'Offline (timeout)';
+      state.accounts = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
+      state.initialLoad = false;
+      render();
+    }
+  }, 10000);
+} catch (e) {
+  state.syncStatus = 'offline';
+  state.syncMessage = 'Init failed';
+  state.accounts = JSON.parse(JSON.stringify(DEFAULT_ACCOUNTS));
+  state.initialLoad = false;
+}
+
+function pushAccounts() {
+  if (!accountsRef) return;
+  set(accountsRef, state.accounts).catch(() => {
+    state.syncStatus = 'offline';
+    state.syncMessage = 'Save failed';
+    render();
+  });
+}
+
+function setTheme(t) { state.theme = t; setStoredTheme(t); document.documentElement.setAttribute('data-theme', t); render(); }
+
+function resetIdleTimer() {
+  state.lastActivity = Date.now();
+  if (state.idleTimerId) clearTimeout(state.idleTimerId);
+  if (!storedPinHash) return;
+  state.idleTimerId = setTimeout(() => {
+    state.locked = true;
+    state.pinInput = '';
+    state.pinError = '';
+    render();
+  }, IDLE_MS);
+}
+
+function render() {
+  const root = document.getElementById('content');
+  if (!root) return;
+  const appRoot = document.getElementById('app-root');
+  if (state.initialLoad) { appRoot.style.padding = '16px'; root.innerHTML = renderLoading(); }
+  else if (state.locked || state.setupMode !== 'none') { appRoot.style.padding = '0'; root.innerHTML = renderLockOrSetup(); }
+  else { appRoot.style.padding = '16px'; root.innerHTML = state.view === 'settings' ? renderSettings() : renderMain(); }
+  bind();
+  const input = document.getElementById('edit-input') || document.getElementById('newname');
+  if (input) { input.focus(); if (input.id === 'edit-input') input.select(); }
+}
+
+function renderLoading() {
+  return `<div class="loading"><div class="spinner"></div><div class="loading-text">${escape(state.syncMessage)}</div><div class="loading-hint">திரவியம் · Singapore region</div></div>`;
+}
+
+function renderLockOrSetup() {
+  const isSetup = state.setupMode !== 'none';
+  let title, subtitle, prompt;
+  if (state.setupMode === 'create') { title = 'CREATE FAMILY PIN'; subtitle = '6 digits — both phones use the same'; prompt = state.pinError || 'Enter new PIN'; }
+  else if (state.setupMode === 'confirm') { title = 'CONFIRM PIN'; subtitle = 'Enter the same 6 digits'; prompt = state.pinError || 'Confirm PIN'; }
+  else { title = 'திரவியம்'; subtitle = "RAJARAMAN'S FAMILY FLOAT"; prompt = state.pinError || 'Enter family PIN'; }
+  return `
+    <div class="lock">
+      <div class="lock-top">
+        ${isSetup ? `<div class="setup-step">${state.setupMode === 'create' ? 'STEP 1 OF 2' : 'STEP 2 OF 2'}</div>` : ''}
+        <div class="lock-mark">${isSetup ? title : 'திரவியம்'}</div>
+        <div class="lock-title">${subtitle}</div>
+        <div class="lock-prompt ${state.pinError ? 'lock-error' : ''}">${prompt}</div>
+        <div class="dots">${[0,1,2,3,4,5].map(i => `<div class="dot ${i < state.pinInput.length ? 'filled' : ''} ${state.pinShake ? 'shake' : ''}"></div>`).join('')}</div>
+      </div>
+      <div class="keypad">
+        ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="key" data-action="key" data-digit="${n}">${n}</button>`).join('')}
+        <button class="key key-action" data-action="${isSetup ? 'cancel-setup' : 'forgot'}">${isSetup ? 'Cancel' : 'Forgot?'}</button>
+        <button class="key" data-action="key" data-digit="0">0</button>
+        <button class="key key-action" data-action="del">⌫</button>
+      </div>
+      <div class="lock-foot">FOUNDING FAMILY · EST. 2026</div>
+    </div>
+  `;
+}
+
+function renderMain() {
+  const rajTotal = sum(state.accounts.raj);
+  const arunnaTotal = sum(state.accounts.arunna);
+  const familyTotal = rajTotal + arunnaTotal;
+  return `
+    <div class="header">
+      <div>
+        <div class="title-row">
+          <div class="title">Rajaraman's Family Float</div>
+          <div class="sync-dot ${state.syncStatus}"></div>
+        </div>
+        <div class="subtitle">FOUNDING FAMILY · EST. 2026</div>
+      </div>
+      <button class="icon-btn" data-action="settings" aria-label="Settings">⚙</button>
+    </div>
+    <div class="tiles">${tile('raj', 'RAJ', rajTotal, state.accounts.raj.length)}${tile('arunna', 'ARUNNA', arunnaTotal, state.accounts.arunna.length)}</div>
+    <div class="family"><span class="family-label">FAMILY FLOAT</span><span class="family-value">${fmt(familyTotal)}</span></div>
+    ${state.selected ? renderDetail(state.selected) : ''}
+    <div class="stamp">திரவியம்</div>
+  `;
+}
+
+function tile(key, label, total, count) {
+  const sel = state.selected === key ? 'selected' : '';
+  return `<div class="tile tile-${key} ${sel}" data-action="select" data-person="${key}"><div class="tile-top"><span class="tile-label">${label}</span><span class="zodiac">${ZODIAC[key]}</span></div><div><div class="tile-value">${fmt(total)}</div><div class="tile-foot">${count} accounts</div></div></div>`;
+}
+
+function renderDetail(person) {
+  const accounts = state.accounts[person];
+  const label = person === 'raj' ? "RAJ'S ACCOUNTS" : "ARUNNA'S ACCOUNTS";
+  return `<div class="detail"><div class="detail-header"><span class="detail-title"><span class="detail-zodiac">${ZODIAC[person]}</span>${label}</span><button class="detail-close" data-action="close-detail">×</button></div>${accounts.map(a => accountRow(person, a)).join('')}</div>`;
+}
+
+function accountRow(person, account) {
+  const editing = state.editing && state.editing.person === person && state.editing.id === account.id;
+  if (editing) {
+    return `<div style="padding:6px 0;"><div class="edit-name">${escape(account.name).toUpperCase()}</div><div class="edit-row"><input type="number" inputmode="decimal" id="edit-input" class="edit-input" placeholder="0" value="${escape(state.editValue)}" /><button data-action="save" data-person="${person}" data-id="${account.id}" class="primary">Save</button><button data-action="cancel">Cancel</button></div></div>`;
+  }
+  const zero = account.value === 0 ? 'account-zero' : '';
+  return `<div class="account ${zero}" data-action="edit" data-person="${person}" data-id="${account.id}"><div class="stripe" style="background:${account.colour};"></div><span class="account-name">${escape(account.name)}</span><span class="account-value">${fmt(account.value)}</span></div>`;
+}
+
+function renderSettings() {
+  const themes = [{id:'heritage',label:'Heritage'},{id:'light',label:'Light'},{id:'dark',label:'Dark'},{id:'classic',label:'Classic'}];
+  return `
+    <button class="back" data-action="back">‹ Back</button>
+    <div class="panel">
+      <div class="section">
+        <div class="section-label">SYNC STATUS</div>
+        <div class="section-body" style="display:flex;align-items:center;gap:8px;"><span class="sync-dot ${state.syncStatus}"></span> ${escape(state.syncMessage)} · Singapore</div>
+      </div>
+      <div class="section">
+        <div class="section-label">SECURITY</div>
+        <div class="section-body" style="margin-bottom:10px;">${storedPinHash ? `<span class="pill pill-ok">PIN active</span> Auto-lock after 5 min idle.` : 'No PIN yet. Create a 6-digit family PIN.'}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">${storedPinHash ? `<button data-action="lock-now">Lock now</button> <button data-action="reset-pin">Change PIN</button>` : `<button data-action="setup-pin" class="primary">Create PIN</button>`}</div>
+      </div>
+      <div class="section">
+        <div class="section-label">THEME</div>
+        <div class="theme-grid">${themes.map(t => `<button class="theme-btn ${state.theme === t.id ? 'active' : ''}" data-action="theme" data-theme="${t.id}">${t.label}</button>`).join('')}</div>
+      </div>
+      <div class="section">
+        <div class="section-label">MANAGE ACCOUNTS</div>
+        ${managePersonBlock('raj')}${managePersonBlock('arunna')}
+      </div>
+      <div class="section">
+        <div class="section-label">ZODIAC</div>
+        <div class="section-body">Raj — 龍 Dragon · Arunna — 虎 Tiger</div>
+      </div>
+      <div class="section">
+        <div class="section-label">ABOUT</div>
+        <div class="section-body">Rajaraman's Family Float · v1.0 · Founding family est. 2026</div>
+      </div>
+    </div>
+  `;
+}
+
+function managePersonBlock(person) {
+  const list = state.accounts[person];
+  const adding = state.addingTo === person;
+  return `<div class="person-block"><div class="person-block-label"><span class="person-block-zodiac">${ZODIAC[person]}</span>${person === 'raj' ? 'RAJ' : 'ARUNNA'}</div><div class="manage-list">${list.map(a => manageRow(person, a)).join('')}</div>${adding ? renderAddForm(person) : `<button class="add-btn" data-action="add-start" data-person="${person}">+ Add account</button>`}</div>`;
+}
+
+function manageRow(person, account) {
+  const confirming = state.confirmDelete && state.confirmDelete.person === person && state.confirmDelete.id === account.id;
+  if (confirming) {
+    const balanceWarning = account.value > 0 ? ` It still holds ${fmt(account.value)}.` : '';
+    return `<div class="confirm"><div class="confirm-text">Remove ${escape(account.name)}?${balanceWarning}</div><div class="confirm-actions"><button data-action="del-cancel">Cancel</button><button data-action="del-confirm" data-person="${person}" data-id="${account.id}" class="danger">Remove</button></div></div>`;
+  }
+  return `<div class="manage-row"><div class="stripe" style="background:${account.colour};height:18px;"></div><span class="manage-name">${escape(account.name)}</span><button class="manage-del" data-action="del-start" data-person="${person}" data-id="${account.id}">🗑</button></div>`;
+}
+
+function renderAddForm(person) {
+  return `<div class="form"><div class="form-row"><label class="form-label">ACCOUNT NAME</label><input id="newname" type="text" class="edit-input" placeholder="e.g. HSBC, RHB Premier" value="${escape(state.newAccount.name)}" /></div><div class="form-row"><label class="form-label">COLOUR</label><div class="colour-grid">${COLOUR_PALETTE.map(c => `<div class="colour-swatch ${state.newAccount.colour === c ? 'selected' : ''}" style="background:${c};" data-action="colour" data-colour="${c}"></div>`).join('')}</div></div><div class="form-actions"><button data-action="add-cancel">Cancel</button><button data-action="add-save" data-person="${person}" class="primary">Add</button></div></div>`;
+}
+
+function bind() {
+  document.querySelectorAll('[data-action]').forEach(el => el.addEventListener('click', click));
+  const editInput = document.getElementById('edit-input');
+  if (editInput) {
+    editInput.addEventListener('input', e => state.editValue = e.target.value);
+    editInput.addEventListener('keydown', e => { if (e.key === 'Enter') saveEdit(state.editing.person, state.editing.id); if (e.key === 'Escape') { state.editing = null; render(); } });
+  }
+  const nameInput = document.getElementById('newname');
+  if (nameInput) {
+    nameInput.addEventListener('input', e => state.newAccount.name = e.target.value);
+    nameInput.addEventListener('keydown', e => { if (e.key === 'Enter') saveNew(state.addingTo); });
+  }
+  document.getElementById('app-root').addEventListener('click', () => { if (!state.locked && storedPinHash) resetIdleTimer(); });
+}
+
+function click(e) {
+  e.stopPropagation();
+  const t = e.currentTarget;
+  const a = t.dataset.action;
+  const person = t.dataset.person;
+  const id = t.dataset.id;
+  if (a === 'key') { handleKey(t.dataset.digit); return; }
+  if (a === 'del') { state.pinInput = state.pinInput.slice(0, -1); state.pinError = ''; render(); return; }
+  if (a === 'forgot') { state.pinError = 'Reset by reinstalling app'; render(); return; }
+  if (a === 'cancel-setup') { state.setupMode = 'none'; state.pinFirst = ''; state.pinInput = ''; state.pinError = ''; render(); return; }
+  if (a === 'setup-pin') { state.setupMode = 'create'; state.pinFirst = ''; state.pinInput = ''; state.pinError = ''; render(); return; }
+  if (a === 'lock-now') { state.locked = true; state.pinInput = ''; render(); return; }
+  if (a === 'reset-pin') { state.setupMode = 'create'; state.pinFirst = ''; state.pinInput = ''; state.pinError = ''; render(); return; }
+  switch (a) {
+    case 'settings': state.view = 'settings'; render(); break;
+    case 'back': state.view = 'main'; resetForms(); render(); break;
+    case 'theme': setTheme(t.dataset.theme); break;
+    case 'select': state.selected = state.selected === person ? null : person; state.editing = null; render(); break;
+    case 'close-detail': state.selected = null; state.editing = null; render(); break;
+    case 'edit':
+      const acc = state.accounts[person].find(x => x.id === id);
+      state.editing = { person, id };
+      state.editValue = acc.value > 0 ? String(acc.value) : '';
+      render(); break;
+    case 'save': saveEdit(person, id); break;
+    case 'cancel': state.editing = null; render(); break;
+    case 'add-start': state.addingTo = person; state.newAccount = { name: '', colour: '#37474F' }; render(); break;
+    case 'add-cancel': resetForms(); render(); break;
+    case 'add-save': saveNew(person); break;
+    case 'colour': state.newAccount.colour = t.dataset.colour; render(); break;
+    case 'del-start': state.confirmDelete = { person, id }; render(); break;
+    case 'del-cancel': state.confirmDelete = null; render(); break;
+    case 'del-confirm': deleteAccount(person, id); break;
+  }
+}
+
+function handleKey(digit) {
+  if (state.pinInput.length >= 6) return;
+  state.pinInput += digit;
+  state.pinError = '';
+  if (state.pinInput.length === 6) setTimeout(processPin, 120);
+  else render();
+}
+
+function processPin() {
+  if (state.setupMode === 'create') {
+    state.pinFirst = state.pinInput; state.setupMode = 'confirm'; state.pinInput = ''; state.pinError = ''; render();
+  } else if (state.setupMode === 'confirm') {
+    if (state.pinInput === state.pinFirst) {
+      storedPinHash = hashPin(state.pinInput);
+      setStoredPin(storedPinHash);
+      state.setupMode = 'none'; state.pinFirst = ''; state.pinInput = ''; state.locked = false;
+      state.view = 'settings';
+      resetIdleTimer();
+      render();
+    } else {
+      state.pinError = "Doesn't match — try again"; state.pinShake = true;
+      setTimeout(() => { state.pinShake = false; state.pinInput = ''; state.setupMode = 'create'; state.pinFirst = ''; render(); }, 500);
+      render();
+    }
+  } else {
+    if (hashPin(state.pinInput) === storedPinHash) {
+      state.locked = false; state.pinInput = ''; state.pinError = '';
+      resetIdleTimer();
+      render();
+    } else {
+      state.pinError = 'Wrong PIN'; state.pinShake = true;
+      setTimeout(() => { state.pinShake = false; state.pinInput = ''; render(); }, 500);
+      render();
+    }
+  }
+}
+
+function resetForms() { state.addingTo = null; state.newAccount = { name: '', colour: '#37474F' }; state.confirmDelete = null; }
+
+function saveEdit(person, id) {
+  const acc = state.accounts[person].find(x => x.id === id);
+  const val = parseFloat(state.editValue);
+  if (!isNaN(val) && val >= 0) acc.value = val;
+  state.editing = null; state.editValue = '';
+  pushAccounts();
+  render();
+}
+
+function saveNew(person) {
+  const name = state.newAccount.name.trim();
+  if (!name) { alert('Please enter an account name.'); return; }
+  const maxOrder = Math.max(0, ...state.accounts[person].map(a => a.order || 0));
+  state.accounts[person].push({ id: 'custom-' + Date.now(), name, value: 0, colour: state.newAccount.colour, order: maxOrder + 1 });
+  resetForms();
+  pushAccounts();
+  render();
+}
+
+function deleteAccount(person, id) {
+  state.accounts[person] = state.accounts[person].filter(x => x.id !== id);
+  state.confirmDelete = null;
+  pushAccounts();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
